@@ -213,6 +213,40 @@
       .join("");
   }
 
+  function renderAchievements(data) {
+    var list = document.getElementById("achievement-list");
+    var empty = document.getElementById("achievements-empty");
+    var items = data.achievements || [];
+    if (!items.length) {
+      list.innerHTML = "";
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+    list.innerHTML = items
+      .map(function (a) {
+        if (typeof a === "string") {
+          return (
+            '<li class="achievement-item">' +
+            '<span class="achievement-title">' +
+            escapeHtml(a) +
+            "</span></li>"
+          );
+        }
+        var meta = [a.organization, a.date].filter(Boolean).join(" · ");
+        return (
+          '<li class="achievement-item">' +
+          '<span class="achievement-title">' +
+          escapeHtml(a.title || a.name || "Achievement") +
+          "</span>" +
+          (meta ? '<span class="achievement-meta muted">' + escapeHtml(meta) + "</span>" : "") +
+          (a.description ? '<p class="achievement-desc">' + escapeHtml(a.description) + "</p>" : "") +
+          "</li>"
+        );
+      })
+      .join("");
+  }
+
   function renderCertifications(data) {
     var list = document.getElementById("cert-list");
     var empty = document.getElementById("certifications-empty");
@@ -335,6 +369,7 @@
     renderSkills(data);
     renderExperience(data);
     renderProjects(data);
+    renderAchievements(data);
     renderCertifications(data);
     renderEducation(data);
     renderContact(data);

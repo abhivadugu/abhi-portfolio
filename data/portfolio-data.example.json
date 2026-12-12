@@ -31,6 +31,15 @@
       "technologies": ["Python"]
     }
   ],
+  "achievements": [
+  "Reduced model deployment time by 40% through MLOps automation",
+  {
+    "title": "Employee Innovation Award",
+    "organization": "Nokia",
+    "date": "2024",
+    "description": "Led cross-team ML platform initiative."
+  }
+],
   "certifications": [
     { "name": "Certification name", "issuer": "Issuer", "date": "2024" }
   ],
