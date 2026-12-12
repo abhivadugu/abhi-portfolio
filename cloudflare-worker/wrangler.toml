@@ -1,0 +1,19 @@
+name = "portfolio-publisher"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Non-secret defaults (override in dashboard if needed)
+[vars]
+GITHUB_BRANCH = "main"
+GITHUB_JSON_PATH = "data/portfolio-data.json"
+GITHUB_RESUME_PATH = "assets/resume/resume.pdf"
+GITHUB_BACKUP_PREFIX = "backups/resumes"
+MAX_UPLOAD_BYTES = "5242880"
+
+# Secrets (set with: wrangler secret put NAME)
+# ADMIN_PASSWORD or ADMIN_PASSWORD_HASH
+# SESSION_SECRET
+# GITHUB_TOKEN
+# GITHUB_OWNER
+# GITHUB_REPO
+# ALLOWED_ORIGIN  (e.g. https://yourname.github.io or http://127.0.0.1:8080)

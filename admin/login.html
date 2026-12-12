@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Login | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body login-page">
+  <main class="login-card">
+    <h1>Portfolio Admin</h1>
+    <p class="muted">Sign in to upload resumes and publish updates (Worker API, Stage 6).</p>
+
+    <p class="admin-banner admin-banner--warn" id="config-banner" hidden></p>
+
+    <form id="login-form" novalidate>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+      <p class="form-error" id="login-error" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block" id="login-submit">Log in</button>
+    </form>
+
+    <p class="login-footer muted">
+      <a href="../index.html">← Back to public site</a>
+    </p>
+  </main>
+
+  <script src="../js/admin-config.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    (function () {
+      var admin = window.PortfolioAdmin;
+      var configBanner = document.getElementById("config-banner");
+      var loginError = document.getElementById("login-error");
+      var submitBtn = document.getElementById("login-submit");
+
+      if (!admin.isApiConfigured()) {
+        configBanner.hidden = false;
+        configBanner.textContent =
+          "Admin API URL is not set. Add your Cloudflare Worker URL to js/admin-config.js after Stage 6. Login is disabled until then.";
+        submitBtn.disabled = true;
+      } else {
+        admin.me().then(function (result) {
+          if (result.res.ok) window.location.href = "dashboard.html";
+        });
+      }
+
+      document.getElementById("login-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        loginError.hidden = true;
+        var password = document.getElementById("password").value;
+        admin
+          .login(password)
+          .then(function (result) {
+            if (!result.res.ok) {
+              loginError.textContent = result.data.error || "Invalid credentials.";
+              loginError.hidden = false;
+              return;
+            }
+            window.location.href = "dashboard.html";
+          })
+          .catch(function (err) {
+            loginError.textContent = err.message || "Login failed.";
+            loginError.hidden = false;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

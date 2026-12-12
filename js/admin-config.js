@@ -1,0 +1,8 @@
+/**
+ * Public configuration for the admin dashboard (no secrets here).
+ * Set apiBase to your Cloudflare Worker URL after Stage 6 deployment.
+ */
+window.PortfolioAdminConfig = {
+  apiBase: "",
+  maxUploadMb: 5,
+};

@@ -1,0 +1,52 @@
+{
+  "publishedAt": "2025-12-12T00:00:00Z",
+  "name": "Your Name",
+  "designation": "AI/ML Engineer | MLOps Engineer",
+  "summary": "Short professional summary (approve via admin — do not ship fictional content).",
+  "skills": [
+    "Python",
+    "SQL",
+    "Machine Learning",
+    "MLOps",
+    "Kubernetes",
+    "Git/GitHub",
+    "Grafana",
+    "Linux"
+  ],
+  "experience": [
+    {
+      "title": "Job title",
+      "company": "Company",
+      "start": "Jan 2022",
+      "end": "Present",
+      "location": "",
+      "highlights": ["Achievement or responsibility"],
+      "technologies": ["Python", "Kubernetes"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Project name",
+      "description": "Objective and outcome.",
+      "technologies": ["Python"]
+    }
+  ],
+  "certifications": [
+    { "name": "Certification name", "issuer": "Issuer", "date": "2024" }
+  ],
+  "education": [
+    {
+      "degree": "Degree",
+      "institution": "University",
+      "field": "Field of study",
+      "start": "2016",
+      "end": "2020",
+      "details": ""
+    }
+  ],
+  "contact": {
+    "email": "you@example.com",
+    "linkedin": "your-linkedin-handle",
+    "github": "your-github-handle"
+  }
+}

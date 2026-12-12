@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <p class="admin-banner" id="admin-banner" hidden></p>
+
+  <header class="admin-header">
+    <div class="container admin-header-inner">
+      <h1>Content &amp; Resume</h1>
+      <div class="admin-header-actions">
+        <span class="admin-user" id="admin-user-label">Administrator</span>
+        <a class="btn btn-ghost" href="../index.html" target="_blank" rel="noopener">View site</a>
+        <button type="button" class="btn btn-ghost" id="logout-btn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main container">
+    <section class="panel">
+      <h2>Currently published (live on GitHub Pages)</h2>
+      <p class="panel-note">Read-only snapshot from <code>data/portfolio-data.json</code> on this site.</p>
+      <p class="muted"><strong id="pub-name">…</strong> — <span id="pub-designation">…</span></p>
+      <p class="muted">Last publish: <span id="pub-published-at">…</span></p>
+      <p class="muted" id="pub-summary">…</p>
+      <ul class="stat-grid" id="pub-counts"></ul>
+      <div class="btn-row">
+        <a class="btn btn-secondary" id="pub-resume-link" href="#" target="_blank" rel="noopener">Open published PDF</a>
+        <button type="button" class="btn btn-secondary" id="refresh-published-btn">Refresh</button>
+      </div>
+      <h3>Published JSON</h3>
+      <pre class="code-block" id="pub-json" aria-label="Published portfolio JSON"></pre>
+    </section>
+
+    <section class="panel" id="upload-panel">
+      <h2>Resume upload &amp; extraction</h2>
+      <p class="panel-note">
+        PDF only, max <span id="max-upload-mb">5</span> MB. Text is extracted in your browser with PDF.js — nothing is published until you approve (Stage 5–6).
+      </p>
+      <form id="extract-form" class="extract-form">
+        <input type="file" id="resume-pdf" name="resume" accept="application/pdf,.pdf" required>
+        <button type="submit" class="btn btn-primary" id="extract-btn">Upload &amp; extract</button>
+      </form>
+      <p class="form-inline-msg" id="extract-message" hidden></p>
+
+      <div id="extract-preview-panel" class="extract-preview" hidden>
+        <h3>Extracted draft preview</h3>
+        <p class="muted">Pending file: <span id="pending-file-label">—</span></p>
+        <ul class="stat-grid" id="extract-summary"></ul>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="go-to-editor-btn">Review &amp; edit</button>
+          <button type="button" class="btn btn-secondary" id="show-raw-text-btn">Show raw PDF text</button>
+          <button type="button" class="btn btn-ghost" id="clear-draft-btn">Clear draft</button>
+        </div>
+        <pre class="code-block code-block--tall" id="extract-json" aria-label="Extracted portfolio JSON"></pre>
+        <pre class="code-block code-block--tall" id="raw-text-block" hidden aria-label="Raw PDF text"></pre>
+      </div>
+    </section>
+
+    <section class="panel review-panel" id="review-panel">
+      <div class="panel-heading-row">
+        <h2>Review, edit &amp; approve</h2>
+        <span class="draft-badge draft-badge--muted" id="draft-status-badge">No active draft</span>
+      </div>
+      <p class="panel-note">Fix parser mistakes here. Nothing goes live until you publish via the Worker (Stage 6).</p>
+      <p class="muted">Resume PDF for this draft: <span id="draft-file-label">—</span></p>
+
+      <div class="contact-grid">
+        <div>
+          <label for="contact-email">Email (override)</label>
+          <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="contact-linkedin">LinkedIn</label>
+          <input type="text" id="contact-linkedin" name="linkedin" placeholder="URL or username">
+        </div>
+        <div>
+          <label for="contact-github">GitHub</label>
+          <input type="text" id="contact-github" name="github" placeholder="URL or username">
+        </div>
+      </div>
+      <button type="button" class="btn btn-secondary" id="contact-apply-btn">Apply contact to JSON</button>
+
+      <label class="json-label" for="draft-json">Portfolio JSON</label>
+      <textarea id="draft-json" class="draft-json" spellcheck="false" placeholder="Upload a resume to populate this editor…"></textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="reload-from-extract-btn">Reset editor from draft</button>
+        <button type="button" class="btn btn-secondary" id="save-draft-btn">Save draft</button>
+        <button type="button" class="btn btn-primary" id="approve-draft-btn">Approve draft</button>
+      </div>
+      <p class="form-inline-msg" id="editor-message" hidden></p>
+    </section>
+
+    <section class="panel">
+      <h2>Publish to GitHub</h2>
+      <p class="panel-note">Cloudflare Worker + GitHub API — Stage 6–7.</p>
+      <button type="button" class="btn btn-primary" id="publish-btn" disabled aria-disabled="true">Approve &amp; publish</button>
+      <p class="muted publish-readiness" id="publish-readiness" style="margin:0.5rem 0 0;font-size:0.85rem;">
+        Approve your draft in the section above before publishing.
+      </p>
+      <p class="form-inline-msg" id="publish-message" hidden></p>
+    </section>
+
+    <section class="panel">
+      <h2>Upload history &amp; backups</h2>
+      <p class="panel-note">History from Worker and <code>backups/resumes/</code> — Stage 7.</p>
+      <div class="stage-lock">
+        <strong>Locked — Stage 7</strong>
+        <p class="muted" style="margin:0.35rem 0 0;">Resume versions will be listed here with rollback support.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+  </script>
+  <script src="../js/resume-parser.js"></script>
+  <script src="../js/draft-store.js"></script>
+  <script src="../js/admin-config.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+  <script src="../js/admin-draft.js"></script>
+  <script src="../js/admin-resume.js"></script>
+  <script src="../js/admin-publish.js"></script>
+  <script>
+    (function () {
+      var cfg = window.PortfolioAdminConfig || {};
+      var mb = document.getElementById("max-upload-mb");
+      if (mb) mb.textContent = cfg.maxUploadMb || 5;
+    })();
+  </script>
+</body>
+</html>

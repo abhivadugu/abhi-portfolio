@@ -1,0 +1,7 @@
+ADMIN_PASSWORD=change-me-local-only
+SESSION_SECRET=long-random-string-for-local-dev
+GITHUB_TOKEN=github_pat_xxx
+GITHUB_OWNER=your-github-username
+GITHUB_REPO=your-portfolio-repo
+GITHUB_BRANCH=main
+ALLOWED_ORIGIN=http://127.0.0.1:8080,http://localhost:8080

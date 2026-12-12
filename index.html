@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI/ML Engineer | MLOps Engineer — Personal Portfolio">
+  <!-- GitHub Pages project site only: set content to /YOUR-REPO-NAME/ (leading slash, trailing slash) -->
+  <meta name="site-base" content="">
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <p class="load-banner" id="load-banner" hidden role="status"></p>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#home">Portfolio</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section hero" id="home" aria-labelledby="home-heading">
+      <div class="container hero-grid">
+        <div class="hero-visual">
+          <figure class="profile-frame">
+            <img
+              src="assets/profile.jpg"
+              alt="Profile photograph"
+              class="profile-photo"
+              width="320"
+              height="320"
+              onerror="this.onerror=null;this.src='assets/profile-placeholder.svg';">
+          </figure>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Welcome</p>
+          <h1 class="hero-name" id="home-heading">…</h1>
+          <p class="hero-designation">…</p>
+          <p class="hero-summary">…</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="resume-link" href="assets/resume/resume.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
+            <a class="btn btn-secondary" href="#contact">Contact Me</a>
+          </div>
+          <div class="hero-social" id="hero-social"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <h2 class="section-title" id="about-heading">About Me</h2>
+        <article class="card">
+          <p class="body-text" id="about-summary">…</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <h2 class="section-title" id="skills-heading">Technical Skills</h2>
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <h2 class="section-title" id="experience-heading">Professional Experience</h2>
+        <div class="timeline" id="experience-timeline"></div>
+        <p class="empty-state" id="experience-empty" hidden>No experience entries published yet.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 class="section-title" id="projects-heading">Projects</h2>
+        <div class="cards-grid" id="projects-grid"></div>
+        <p class="empty-state" id="projects-empty" hidden>No projects published yet.</p>
+      </div>
+    </section>
+
+    <section class="section" id="certifications" aria-labelledby="certifications-heading">
+      <div class="container">
+        <h2 class="section-title" id="certifications-heading">Certifications</h2>
+        <ul class="cert-list" id="cert-list"></ul>
+        <p class="empty-state" id="certifications-empty" hidden>No certifications published yet.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <h2 class="section-title" id="education-heading">Education</h2>
+        <div class="timeline" id="education-timeline"></div>
+        <p class="empty-state" id="education-empty" hidden>No education entries published yet.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 class="section-title" id="contact-heading">Contact</h2>
+        <article class="card contact-card">
+          <p class="body-text muted" id="contact-lead">…</p>
+          <ul class="contact-list" id="contact-list"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-text">&copy; <span id="year"></span> <span class="footer-name">Portfolio</span></p>
+    </div>
+  </footer>
+
+  <script src="js/portfolio.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
